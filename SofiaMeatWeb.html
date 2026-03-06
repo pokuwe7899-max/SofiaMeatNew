@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofia Meat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#141311;
+
+      --ink:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.74);
+
+      --accent:#d7b6a6;
+      --shadow:rgba(0,0,0,.52);
+
+      --max:1060px;
+      --padX:clamp(18px, 5vw, 64px);
+      --padY:clamp(34px, 8vh, 92px);
+
+      --h1:clamp(42px, 6.5vw, 74px);
+      --h2:clamp(30px, 4.2vw, 52px);
+      --p: clamp(16px, 1.6vw, 19px);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      overflow:hidden;
+    }
+
+    /* ✅ Свободный скролл (без “прилипания”) */
+    .viewport{
+      height:100vh;
+      overflow-y:auto;
+      scroll-behavior:smooth;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    .slide{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:var(--padY) var(--padX);
+      isolation:isolate;
+    }
+
+    .bg{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      z-index:-4;
+      transform:scale(1.01);
+    }
+
+    /* ✅ СДЕЛАЛ ЕЩЁ ЯРЧЕ/ПРИЯТНЕЕ */
+    .shade{
+      position:absolute; inset:0; z-index:-2;
+      background:
+        radial-gradient(1200px 700px at 20% 35%,
+          rgba(0,0,0,.14) 0%,
+          rgba(0,0,0,.30) 55%,
+          rgba(0,0,0,.40) 100%),
+        linear-gradient(to bottom,
+          rgba(0,0,0,.10),
+          rgba(0,0,0,.32));
+      pointer-events:none;
+    }
+
+    .veil{
+      position:absolute; inset:0; z-index:-1;
+      background: linear-gradient(90deg,
+        rgba(17,15,13,.36) 0%,
+        rgba(17,15,13,.18) 55%,
+        rgba(17,15,13,.04) 100%);
+      pointer-events:none;
+    }
+
+    .wrap{ width:min(var(--max),100%); }
+
+    .kicker{
+      font-family:"Cormorant Garamond", serif;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:13px;
+      color:var(--accent);
+      margin-bottom:16px;
+      opacity:.95;
+    }
+
+    h1,h2{
+      font-family:"Cormorant Garamond", serif;
+      margin:0 0 18px 0;
+      font-weight:600;
+      line-height:1.05;
+      text-shadow:0 16px 40px var(--shadow);
+    }
+    h1{ font-size:var(--h1); }
+    h2{ font-size:var(--h2); }
+
+    .brand{
+      color:var(--accent);
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-family:"Cormorant Garamond", serif;
+    }
+
+    p{
+      margin:0 0 14px 0;
+      font-size:var(--p);
+      line-height:1.7;
+      color:var(--muted);
+      text-shadow:0 14px 36px var(--shadow);
+      max-width:780px;
+    }
+
+    .line{
+      width:140px; height:1px;
+      background: linear-gradient(90deg, rgba(215,182,166,.95), rgba(215,182,166,.18));
+      margin:22px 0;
+      border-radius:10px;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .btn{
+      text-decoration:none;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:12px;
+      font-size:14.5px;
+      font-weight:650;
+      transition:transform .18s ease, filter .18s ease;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      white-space:nowrap;
+    }
+
+    .btn.primary{
+      background:rgba(215,182,166,.94);
+      color:#1a1412;
+      box-shadow:0 22px 60px rgba(0,0,0,.34);
+    }
+
+    .btn.ghost{
+      background:rgba(10,9,8,.16);
+      border:1px solid rgba(215,182,166,.26);
+      color:rgba(255,255,255,.88);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn:hover{ transform:translateY(-1px); filter:brightness(1.06); }
+    .btn:active{ transform:translateY(0) scale(.98); }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 22px;
+      margin-top: 22px;
+      max-width: 980px;
+    }
+
+    .mini{
+      padding: 18px 18px 16px;
+      border-radius: 14px;
+      background: rgba(15,13,12,.12);
+      border: 1px solid rgba(215,182,166,.14);
+      backdrop-filter: blur(6px);
+    }
+    .mini .t{
+      font-family:"Cormorant Garamond", serif;
+      color: rgba(255,255,255,.88);
+      font-size: 20px;
+      margin: 2px 0 8px;
+    }
+    .mini .d{
+      color: rgba(255,255,255,.72);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin:0;
+    }
+    .icon{
+      width: 34px; height: 34px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius: 12px;
+      border: 1px solid rgba(215,182,166,.22);
+      color: var(--accent);
+      background: rgba(10,9,8,.12);
+      margin-bottom: 10px;
+    }
+
+    /* ✅ Плавное появление, но скролл свободный */
+    .reveal{
+      opacity:0;
+      transform:translateY(18px);
+      transition:opacity .85s ease, transform .85s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.on{ opacity:1; transform:translateY(0); }
+
+    @media (max-width:980px){
+      .grid3{ grid-template-columns: 1fr; }
+      .veil{
+        background: linear-gradient(90deg,
+          rgba(17,15,13,.40) 0%,
+          rgba(17,15,13,.22) 72%,
+          rgba(17,15,13,.08) 100%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="viewport" id="top">
+
+    <!-- 1 HERO -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('hero.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <div class="kicker">Premium steaks • Tashkent</div>
+        <h1><span class="brand">SOFIA MEAT</span>: премиальные стейки для вашего ресторана</h1>
+        <div class="line"></div>
+
+        <p>
+          Поставляем сочные, выдержанные стейки и профессиональную нарезку для кафе и ресторанов Ташкента.
+          Контроль качества на каждом этапе — от производства до вашей кухни.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="tel:+998977219101">Позвонить +998 97 721 91 01</a>
+          <a class="btn ghost" href="tel:+998998377079">Позвонить +998 99 837 70 79</a>
+          <a class="btn ghost" href="https://t.me/SofiaMeat" target="_blank" rel="noopener">Telegram: @SofiaMeat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 ABOUT -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('about.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <h2>О нас</h2>
+        <p>
+          <span class="brand">Sofia Meat</span> — поставщик стейков и мясных заготовок для HoReCa.
+          Мы работаем по стандартам качества, обеспечиваем стабильный вкус и текстуру,
+          а также удобные условия поставок для профессиональной кухни.
+        </p>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="icon">🛡️</div>
+            <div class="t">Стандарты</div>
+            <p class="d">Контроль качества, аккуратная обработка и безопасность продукции.</p>
+          </div>
+          <div class="mini">
+            <div class="icon">🚚</div>
+            <div class="t">Доставка</div>
+            <p class="d">Чёткий график и правильная упаковка для сохранения свежести.</p>
+          </div>
+          <div class="mini">
+            <div class="icon">🤝</div>
+            <div class="t">Партнёрство</div>
+            <p class="d">Гибкие условия для кафе, ресторанов и сетевых проектов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 AUDIENCE -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('audience.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <h2>Для кого мы работаем</h2>
+        <div class="line"></div>
+        <p>
+          Кафе и бистро — небольшие партии, быстрая доставка, помощь с ассортиментом.
+          Рестораны и сети — регулярные поставки, договорное обслуживание, адаптация под стандарты.
+        </p>
+        <p>
+          Поддерживаем как разовые заказы, так и долгосрочные контракты с прогнозируемыми поставками.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 WHY -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('why.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <h2>Почему рестораторы выбирают нас</h2>
+        <div class="line"></div>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="icon">⏱️</div>
+            <div class="t">Стабильность</div>
+            <p class="d">Точное соответствие заказам и согласованным срокам.</p>
+          </div>
+          <div class="mini">
+            <div class="icon">👨‍🍳</div>
+            <div class="t">Поддержка кухни</div>
+            <p class="d">Рекомендации по резу, выдержке и приготовлению.</p>
+          </div>
+          <div class="mini">
+            <div class="icon">🧩</div>
+            <div class="t">Гибкость</div>
+            <p class="d">Порции и упаковка под ваши процессы и формат кухни.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 PARTNER -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('partne.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <h2>Станьте партнёром <span class="brand">Sofia Meat</span></h2>
+        <div class="line"></div>
+        <p>
+          Готовы к сотрудничеству? Сообщите потребности и частоту поставок —
+          мы предложим коммерческое предложение, пробную партию и условия для долгосрочного партнёрства.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="tel:+998977219101">Оставить заявку звонком</a>
+          <a class="btn ghost" href="https://t.me/SofiaMeat" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 CONTACT -->
+    <section class="slide">
+      <div class="bg" style="background-image:url('contact.jpg')"></div>
+      <div class="shade"></div>
+      <div class="veil"></div>
+
+      <div class="wrap reveal">
+        <h2>Свяжитесь с нами</h2>
+        <p>
+          Позвоните или напишите — обсудим ассортимент, цены и условия.
+          Быстрая обратная связь для профессионалов HoReCa.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="tel:+998977219101">+998 97 721 91 01</a>
+          <a class="btn ghost" href="tel:+998998377079">+998 99 837 70 79</a>
+          <a class="btn ghost" href="https://t.me/SofiaMeat" target="_blank" rel="noopener">@SofiaMeat</a>
+          <a class="btn ghost" href="#top">Наверх</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
